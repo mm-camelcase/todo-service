@@ -1,4 +1,6 @@
-# Demo App
+# todo-service
+
+This is the second service deployed by [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo).
 
 This project is a simple Spring Boot application designed for testing CI/CD pipelines & deployments. The application behavior varies based on the active profile:
 
@@ -16,7 +18,7 @@ This project is a simple Spring Boot application designed for testing CI/CD pipe
 This project includes a basic CRUD API implemented using ``spring-boot-starter-data-jpa``, with an H2 in-memory database for local development. It can be executed locally using the Gradle wrapper (``./gradlew``) provided in the project.
 
 
-| ![Index Image](.artifacts/index.png) | ![Swagger Image](.artifacts/swagger.png) |
+| ![Home page of the service with a button that opens Swagger UI](.artifacts/index.png) | ![Swagger UI listing the GET, PUT, DELETE and POST endpoints under /api/todos](.artifacts/swagger.png) |
 |--------------------------------------|------------------------------------------|
 | **Index Page**                          | **API Page**                            |
 
@@ -33,51 +35,16 @@ Here are some commonly used Gradle commands for managing your Spring Boot projec
 ``./gradlew clean`` - Cleans the project by removing the build directory.  
 ``./gradlew bootJar`` - Packages the application as an executable JAR.  
 ``./gradlew dependencies`` - Displays the dependency tree for your project.  
-``./gradlew clean build --refresh-dependencies`` - Refresh the Gradle dependencies (usefull for build or dependency 
+``./gradlew clean build --refresh-dependencies`` - Refresh the Gradle dependencies (useful for build or dependency 
 issues).  
 
 
 
 ## CI/CD Pipeline
 
-This project uses a GitHub Actions pipeline to automate building, packaging, and deployment:
+A GitHub Actions workflow runs on pushes and pull requests to `main`:
 
-1. **Build**: The project is built using Gradle to generate the JAR file.
-2. **Docker**: A Docker image is built from the JAR and pushed to the GitHub Container Registry (GHCR).
-3. **Helm**: A Helm chart is versioned, packaged, and published to GitHub Packages.
+1. **Build**: Gradle builds the JAR and runs the tests.
+2. **Docker**: a Docker image is built from the JAR and pushed to Docker Hub and Amazon ECR.
 
-![pipeline](.artifacts/build_deploy.png)
-
-
-## Helm Integration 
-
-To configure Helm to use GitHub Packages for managing Helm charts:
-
-1. **Create a Personal Access Token (PAT)** with the following permissions:
-
-```bash
-read:packages
-write:packages
-delete:packages
-repo (if using private repositories)
-```
-
-2. **Authenticate to GitHub Container Registry**: Use the following command to log in to the GitHub Container Registry with your PAT:
-
-```bash
-helm registry login ghcr.io --username mm-camelcase --password <your-PAT>
-```
-
-3. **Access the Helm Chart**: To view or install the Helm chart from GitHub Packages, use the following command:
-
-```bash
-helm show chart oci://ghcr.io/mm-camelcase/helm-charts/todo-service --devel
-```
-
-This allows you to interact with Helm charts stored in GitHub Packages using Helm commands. 
-
-
-
-
-
-
+The repo has a Helm chart in `helm/`. The workflow does not publish it.
