@@ -1,15 +1,27 @@
-# todo-service
+<h1 align="center">todo-service</h1>
 
-A small Spring Boot todos API, made for testing CI/CD pipelines and deployments. It is the second service deployed by [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo).
+<p align="center">
+  <strong>A small todos API for testing pipelines.</strong><br>
+  A Spring Boot service made for testing CI/CD pipelines and deployments. It is the second service deployed by <a href="https://github.com/mm-camelcase/aws-infra-demo">aws-infra-demo</a>.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Working demo. Runs on your machine. It has one test: see [Limits](#limits). |
-| **Stack** | Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker |
-| **Run it** | `./gradlew bootRun`, then open `http://localhost:8080` |
-| **Check it** | `make check` [![Build and deploy workflow](https://github.com/mm-camelcase/todo-service/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/mm-camelcase/todo-service/actions/workflows/build-and-deploy.yml) |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <img alt="Java" src="https://img.shields.io/badge/Java-orange?logo=openjdk&logoColor=white">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white">
+  <img alt="Gradle" src="https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#profiles">Profiles</a> ·
+  <a href="#pipeline">Pipeline</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
+
+**Status:** working demo. It runs on your machine. It has one test: see [Limits](#limits).
+
+**Stack:** Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker.
 
 ## What it shows
 
