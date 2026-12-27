@@ -34,6 +34,8 @@ A small todos API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 <!-- agent-standards:end -->
 - A push to `main` runs `.github/workflows/build-and-deploy.yml`. It builds the JAR and pushes a Docker image tagged `latest` to Docker Hub and Amazon ECR. Treat it as a deploy.
 - A pull request to `main` runs the same workflow and must stop after the `build` job. That holds only while the `push` job carries `if: github.event_name == 'push' && github.ref == 'refs/heads/main'`. Check before you open one. If the line is missing, the pull request publishes too, and its last commit needs `[skip ci]`.
+- The Docker Hub sign-in reads the secrets `DOCKER_USERNAME` and `DOCKERHUB_TOKEN`. The token is a Docker Hub access token. Never store the account password as a secret.
+- `.github/workflows/dockerhub-login-check.yml` is manual only. It signs in to Docker Hub and stops. Keep build, push and deploy steps out of it.
 - A change that should not deploy needs `[skip ci]` in the commit that lands on `main`. For a squash merge, put it in the pull request title and ask the person who merges to check the message.
 - `src/main/resources/application.yml` is public. Never put a real password or token in it. The `demo` profile reads its database settings from the environment. Today the `devenv` profile holds a database password in plain text. Do not copy it.
 - The Dockerfile copies `build/libs/todo-*-SNAPSHOT.jar`. The workflow uploads `build/libs/todo-*.jar`. Keep the project name in `settings.gradle.kts` and the version in `build.gradle` in step with both.
