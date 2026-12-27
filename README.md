@@ -101,3 +101,5 @@ Coding agents: read [`AGENTS.md`](AGENTS.md) first. It has the commands, the lay
 ## Licence
 
 [MIT](LICENSE)
+
+<!-- Publish guard test. Not for merging. -->
