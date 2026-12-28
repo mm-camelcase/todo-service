@@ -53,9 +53,23 @@ jobs:
           name: todo-jar
           path: build/libs/todo-*.jar
 
+  approval:
+    # The publish waits here until the repo owner approves it.
+    # The "demo" environment in this repo's settings names the owner as the only approver.
+    runs-on: ubuntu-latest
+    needs: build
+    # Only a push to main reaches this job, the same guard as the push job.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: demo
+    permissions: {}
+    steps:
+      - name: Await manual approval
+        run: echo "Approved. The publish can start."
+
   push:
     runs-on: ubuntu-latest
-    needs: build  # Ensures this job runs after 'build' completes
+    needs: [build, approval]  # Runs after the build, and only once the approval job has passed
     # Publish only on a push to main. A pull request stops after the build job.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
