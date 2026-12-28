@@ -18,6 +18,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Least access: this job only reads the code.
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout source code
