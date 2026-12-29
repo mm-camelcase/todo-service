@@ -19,13 +19,13 @@
   <a href="AGENTS.md">For agents</a>
 </p>
 
-**Status:** working demo. It runs on your machine. It has one test: see [Limits](#limits).
+**Status:** working demo. It runs on your machine. It has a few tests: see [Limits](#limits).
 
 **Stack:** Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker.
 
 ## What it shows
 
-- **Two modes from one build.** With no profile set it uses an H2 in-memory database and has authentication disabled. With the `demo` profile it uses PostgreSQL and checks Keycloak tokens. The profiles are in [`application.yml`](src/main/resources/application.yml).
+- **Three modes from one build.** With no profile set it uses an H2 in-memory database and refuses `/api/**` calls without a valid token. With the `noauth` profile it uses the same database and has authentication disabled. With the `demo` profile it uses PostgreSQL and checks Keycloak tokens. See [Profiles](#profiles).
 - **Roles from the token.** [`CustomJwtAuthenticationConverter`](src/main/java/com/mm/todo/config/CustomJwtAuthenticationConverter.java) reads the client roles from the Keycloak token. [`TodoController`](src/main/java/com/mm/todo/controller/TodoController.java) lets `api-viewer` and `api-editor` read, and only `api-editor` write.
 - **A pipeline that publishes only from `main`, after an approval.** [`build-and-deploy.yml`](.github/workflows/build-and-deploy.yml) builds and tests on every push and pull request to `main`. Only a push to `main` pushes a Docker image, and it waits for the repo owner's approval first.
 
@@ -34,7 +34,7 @@
 You need Java 17 or above. The Gradle wrapper (`./gradlew`) is in the project, so you do not need Gradle installed.
 
 ```bash
-./gradlew bootRun
+./gradlew bootRun --args='--spring.profiles.active=noauth'
 ```
 
 The app is at http://localhost:8080. It is a basic CRUD API under `/api/todos`. The home page has a button that opens Swagger UI.
@@ -61,11 +61,12 @@ The app is at http://localhost:8080. It is a basic CRUD API under `/api/todos`. 
 
 ## Profiles
 
-Set in [`application.yml`](src/main/resources/application.yml).
+Set in [`application.yml`](src/main/resources/application.yml). `noauth` is set in [`DefaultSecurityConfig`](src/main/java/com/mm/todo/config/DefaultSecurityConfig.java).
 
 | Profile | Database | Authentication |
 | --- | --- | --- |
-| default | H2, in memory | Off. All requests are allowed. |
+| default | H2, in memory | `/api/**` needs a token. No token issuer is set, so every call is refused. |
+| `noauth` | H2, in memory | Off. All requests are allowed. For local runs only. |
 | `devenv` | PostgreSQL at `db-devenv-postgresql` | `/api/**` needs a token, but the file sets no token issuer. |
 | `demo` | PostgreSQL, from `RDS_*` environment variables | Keycloak tokens (JWT), realm `demo-realm`. |
 
@@ -81,9 +82,9 @@ A pull request runs step 1 only. Step 3 publishes, so steps 2 and 3 run only on 
 
 ## Limits
 
-- There is one test. It loads the Spring context in the default profile. It does not call the API or check the security rules.
+- There are only a few tests. They use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
 - The repo has a Helm chart in `helm/`. The workflow does not publish it.
-- The `demo` profile expects a PostgreSQL database and a Keycloak realm. Only the default profile runs with nothing else set up.
+- The `demo` profile expects a PostgreSQL database and a Keycloak realm. Only the default and `noauth` profiles run with nothing else set up.
 
 ## Work on it
 
