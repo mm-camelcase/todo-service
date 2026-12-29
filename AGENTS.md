@@ -40,7 +40,7 @@ A small todos API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 - A change that should not deploy needs `[skip ci]` in the commit that lands on `main`. For a squash merge, put it in the pull request title and ask the person who merges to check the message.
 - `src/main/resources/application.yml` is public. Never put a real password or token in it. The `demo` profile reads its database settings from the environment. Today the `devenv` profile holds a database password in plain text. Do not copy it.
 - The Dockerfile copies `build/libs/todo-*-SNAPSHOT.jar`. The workflow uploads `build/libs/todo-*.jar`. Keep the project name in `settings.gradle.kts` and the version in `build.gradle` in step with both.
-- `build.gradle` is the live build file. `build.gradle.kts` and `gradle/libs.versions.toml` are empty stubs left by `gradle init`. Put build changes in `build.gradle`.
+- `build.gradle` is the build file. Put build changes in it.
 
 ## Done means
 
