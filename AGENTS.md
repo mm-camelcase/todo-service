@@ -6,15 +6,15 @@ A small todos API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 
 - Check everything: `make check`. It runs `./gradlew build`: compile, the tests and the JAR. It needs no Docker, Helm or cloud account.
 - Run one test class: `./gradlew test --tests 'com.mm.todo.TodoApplicationTests'`
-- Run locally: `./gradlew bootRun`, then open http://localhost:8080/. With no profile set it uses an in-memory H2 database and asks for no token.
-- The only test today loads the Spring context in the default profile. It does not call the API or check the security rules.
+- Run locally: `./gradlew bootRun`, then open http://localhost:8080/. The profile decides the database and the sign-in: see Profiles in `README.md`.
+- The tests use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
 
 ## Layering
 
 - Allowed direction: `controller` -> `service` -> `repository` -> `model`. `model`, `config` and `exception` import nothing else in this repo.
 - A controller takes and returns plain request and response classes, not JPA entities. Only `service` and `repository` use the entities in `model`.
 - A class gets what it depends on through its constructor, not through an `@Autowired` field.
-- Today there is no `service` package. `TodoController` calls `TodoRepository` directly, and takes and returns the `Todo` entity. Do not copy it.
+- `TodoRequest` and `TodoResponse` are in `service`, so the service can use them without importing `controller`.
 - New code goes in the layer that owns the job. No source file over 400 lines.
 - Checked by: review. There is no layering test yet.
 

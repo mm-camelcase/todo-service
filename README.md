@@ -19,7 +19,7 @@
   <a href="AGENTS.md">For agents</a>
 </p>
 
-**Status:** working demo. It runs on your machine. It has one test: see [Limits](#limits).
+**Status:** working demo. It runs on your machine. It has a few tests: see [Limits](#limits).
 
 **Stack:** Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker.
 
@@ -81,7 +81,7 @@ A pull request runs step 1 only. Step 3 publishes, so steps 2 and 3 run only on 
 
 ## Limits
 
-- There is one test. It loads the Spring context in the default profile. It does not call the API or check the security rules.
+- There are only a few tests. They use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
 - The repo has a Helm chart in `helm/`. The workflow does not publish it.
 - The `demo` profile expects a PostgreSQL database and a Keycloak realm. Only the default profile runs with nothing else set up.
 
