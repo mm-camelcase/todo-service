@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class DefaultCorsConfig {
 
     @Bean
-    @Profile("default")
+    @Profile("noauth")
     public WebMvcConfigurer defaultCorsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
