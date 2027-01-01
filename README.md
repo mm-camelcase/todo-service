@@ -15,11 +15,11 @@
   <a href="#run-it">Run it</a> ·
   <a href="#profiles">Profiles</a> ·
   <a href="#pipeline">Pipeline</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
-**Status:** working demo. It runs on your machine. It has a few tests: see [Limits](#limits).
+**Status:** working demo. It runs on your machine, and the default and `noauth` profiles need nothing else set up.
 
 **Stack:** Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker.
 
@@ -80,11 +80,11 @@ A GitHub Actions workflow, [`build-and-deploy.yml`](.github/workflows/build-and-
 
 A pull request runs step 1 only. Step 3 publishes, so steps 2 and 3 run only on a push to `main`.
 
-## Limits
+## Scope
 
-- There are only a few tests. They use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
-- The repo has a Helm chart in `helm/`. The workflow does not publish it.
-- The `demo` profile expects a PostgreSQL database and a Keycloak realm. Only the default and `noauth` profiles run with nothing else set up.
+- **A todos API in three modes.** The default and `noauth` profiles run with nothing else set up. The `demo` profile uses a PostgreSQL database and a Keycloak realm.
+- **Tests on H2.** They run in the default set-up and need no outside service.
+- **A Docker image from the pipeline.** A push to `main` publishes it after the owner's approval. The Helm chart is in [`helm/`](helm/).
 
 ## Work on it
 
